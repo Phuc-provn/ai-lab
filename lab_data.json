@@ -1,0 +1,35 @@
+{
+  "admin_info": {
+    "name": "Admin",
+    "role": "Cộng tác viên phòng lab",
+    "contact": "admin@asiclab.com"
+  },
+  "lab_info": {
+    "name": "ASIC Lab",
+    "server_specs": "Ubuntu ",
+    "location": "Phòng 6.1, Tòa nhà E",
+    "work_time":"8 giờ dến 4 giờ chiều",
+    "wifi": {
+      "ssid": "KTMT- Sinh vien",
+      "pass": "sinhvien"
+    }
+  },
+  "rules": [
+    "Giữ gìn vệ sinh phòng lab",
+    "Tắt điều hòa trước khi ra về.",
+    "Server AI chạy ở port 3001."
+  ],
+  "Công việc": [
+    "Kiểm tra mạch",
+    "Quét dọn vệ sinh",
+    "Quản lý vật dụng."
+  ],
+  "Quy tắc mượn mạch": [
+    "Hỏi các cộng tác viên",
+    "đưa các thông tin cần thiết dể đăng kí lên hệ thống",
+    "sau khi dùng xong thì trả mạch cho phòng lab và làm thủ tục trả mạch"
+  ],
+  "Note": [
+    
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIC Lab AI Assistant</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f0f2f5; }
+        .chat-container { background: white; border-radius: 10px; height: 500px; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .message { padding: 10px 15px; border-radius: 20px; max-width: 70%; line-height: 1.5; }
+        .user { background: #0084ff; color: white; align-self: flex-end; }
+        .bot { background: #e4e6eb; color: black; align-self: flex-start; }
+        .input-area { padding: 20px; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 20px; outline: none; }
+        button { padding: 10px 20px; background: #0084ff; color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0073e6; }
+        button:disabled { background: #ccc; }
+        .typing { font-size: 12px; color: #888; margin-left: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center; color: #333;"> ASIC Lab AI Assistant </h2>
+    <div class="chat-container">
+        <div class="chat-box" id="chatBox">
+            <div class="message bot">Xin chào! Em là AI của phòng Lab. Anh/Chị cần tìm thông tin gì ạ?</div>
+        </div>
+        <div class="typing" id="typing">AI đang soạn tin...</div>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Nhập câu hỏi..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()" id="sendBtn">Gửi</button>
+        </div>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatBox = document.getElementById('chatBox');
+            const typing = document.getElementById('typing');
+            const btn = document.getElementById('sendBtn');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // 1. Hiện tin nhắn người dùng
+            chatBox.innerHTML += `<div class="message user">${message}</div>`;
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // 2. Khóa nút gửi
+            btn.disabled = true;
+            typing.style.display = 'block';
+
+            try {
+                // 3. Gửi lên Server Gemini của bạn
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                const data = await response.json();
+                
+                // 4. Hiện tin nhắn AI
+                
+                let botReply = data.reply.replace(/\n/g, '<br>');
+                
+                botReply = botReply.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+                chatBox.innerHTML += `<div class="message bot">${botReply}</div>`;
+
+            } catch (error) {
+                chatBox.innerHTML += `<div class="message bot" style="color:red">Lỗi kết nối tới Server!</div>`;
+            }
+
+            // 5. Mở lại nút
+            typing.style.display = 'none';
+            btn.disabled = false;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
